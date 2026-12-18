@@ -58,6 +58,8 @@ set(UI_SOURCES
     src/ui/WorkflowModules.cpp
     src/ui/NewProjectDialog.h
     src/ui/NewProjectDialog.cpp
+    src/ui/LoadingPage.h
+    src/ui/LoadingPage.cpp
     src/ui/SettingsDialog.h
     src/ui/SettingsDialog.cpp
     src/ui/MainWindow.h
