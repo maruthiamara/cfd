@@ -17,6 +17,7 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QLabel>
+#include <QPainter>
 #include <QProgressBar>
 #include <QScrollBar>
 #include <QSettings>
@@ -35,6 +36,15 @@ MainWindow::MainWindow(QWidget* parent)
     m_propertiesOnRight = settings.value("ui/propertiesOnRight", true).toBool();
     Theme::apply(m_darkMode); // before any widget exists, so all size hints use the final style
     ui->setupUi(this);
+
+    for (auto* panel : {ui->simulationPanel, ui->propertiesPanel, ui->outputPanel, ui->centerViewportHost}) {
+        panel->setAttribute(Qt::WA_StyledBackground, true);
+    }
+    ui->centerLayout->setContentsMargins(1, 1, 1, 1);
+    ui->propertiesScrollArea->viewport()->setAutoFillBackground(false);
+    ui->workflowTree->viewport()->setAutoFillBackground(false);
+    ui->messagesList->viewport()->setAutoFillBackground(false);
+    ui->errorsList->viewport()->setAutoFillBackground(false);
 
     if (!ProjectSerializer::loadWorkspace(m_projects, m_activeProjectId) || m_projects.isEmpty()) {
         m_projects = DemoData::createDemoProjects();
@@ -140,6 +150,11 @@ MainWindow::MainWindow(QWidget* parent)
 
 MainWindow::~MainWindow() {
     delete ui;
+}
+
+void MainWindow::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    Theme::paintAmbientBackdrop(p, rect());
 }
 
 void MainWindow::setupMenusAndToolbar() {
@@ -554,6 +569,7 @@ void MainWindow::applyTheme(bool dark) {
     QSettings().setValue("ui/darkMode", dark);
     m_actDark->setChecked(dark); // keeps menu, toolbar and settings dialog in step
     Theme::apply(dark);
+    update();
     refreshAllUi();
 }
 

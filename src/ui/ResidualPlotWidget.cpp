@@ -147,7 +147,7 @@ void ResidualCanvas::paintEvent(QPaintEvent*) {
     const auto& c = Theme::colors();
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
-    p.fillRect(rect(), c.field);
+    Theme::paintGlassCard(p, QRectF(rect()).adjusted(1.0, 1.0, -1.0, -3.0), 10.0, false, c.glassField);
 
     const QRect plotRect = this->plotRect();
     if (plotRect.width() < 20 || plotRect.height() < 20) return;
@@ -244,9 +244,7 @@ void ResidualCanvas::paintEvent(QPaintEvent*) {
         int bx = static_cast<int>(x) + 10;
         if (bx + box.width() > plotRect.right()) bx = static_cast<int>(x) - 10 - box.width();
         const QRect b(QPoint(bx, plotRect.top() + 2), box);
-        p.setPen(c.borderStrong);
-        p.setBrush(c.panel);
-        p.drawRoundedRect(b, 4, 4);
+        Theme::paintGlassCard(p, b, 7.0, true);
         for (int i = 0; i < rows.size(); ++i) {
             p.setPen(rows[i].second);
             p.drawText(b.left() + 8, b.top() + 14 + i * lh, rows[i].first);

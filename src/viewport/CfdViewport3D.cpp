@@ -423,28 +423,22 @@ void CfdGlCanvas::drawPostProcessing() {
 void CfdGlCanvas::paintOverlay(QPainter& p, const QMatrix4x4& view, const QMatrix4x4& proj) {
     const auto& c = Theme::colors();
     const bool loaded = m_project.mesh.loaded;
-    QColor plate = c.panel;
-    plate.setAlpha(225);
 
     // Data-origin badge
     const QString badge = !loaded ? "No CGNS mesh loaded"
                                   : (m_resultsMode ? "Demo result field (not solver-calculated)" : "Demonstration mesh geometry");
     p.setFont(Theme::uiFont(8.5, true));
-    const QRect badgeRect(12, 12, p.fontMetrics().horizontalAdvance(badge) + 20, 24);
-    p.setPen(c.warnBorder);
-    p.setBrush(c.warnBg);
-    p.drawRoundedRect(badgeRect, 4, 4);
+    const QRect badgeRect(12, 12, p.fontMetrics().horizontalAdvance(badge) + 22, 26);
+    Theme::paintGlassCard(p, badgeRect, 7.0, false, c.warnBg, c.warnBorder);
     p.setPen(c.warnText);
     p.drawText(badgeRect, Qt::AlignCenter, badge);
 
     // Mouse hint
     p.setFont(Theme::uiFont(8.0));
     const QString hint = "Left: orbit   Right: pan   Wheel: zoom   Click: select patch";
-    const QRect hintRect(width() - p.fontMetrics().horizontalAdvance(hint) - 26, 12, p.fontMetrics().horizontalAdvance(hint) + 14, 22);
+    const QRect hintRect(width() - p.fontMetrics().horizontalAdvance(hint) - 28, 12, p.fontMetrics().horizontalAdvance(hint) + 16, 24);
     if (hintRect.left() > badgeRect.right() + 12) {
-        p.setPen(Qt::NoPen);
-        p.setBrush(plate);
-        p.drawRoundedRect(hintRect, 4, 4);
+        Theme::paintGlassCard(p, hintRect, 7.0, false);
         p.setPen(c.muted);
         p.drawText(hintRect, Qt::AlignCenter, hint);
     }
@@ -460,14 +454,13 @@ void CfdGlCanvas::paintOverlay(QPainter& p, const QMatrix4x4& view, const QMatri
             if (pt.id != m_selectedPatchId) continue;
             p.setFont(Theme::uiFont(8.5, true));
             const QString t = pt.name + "  ·  " + pt.category;
-            const QRect r(12, 42, p.fontMetrics().horizontalAdvance(t) + 34, 24);
+            const QRect r(12, 44, p.fontMetrics().horizontalAdvance(t) + 34, 26);
+            Theme::paintGlassCard(p, r, 7.0, true);
             p.setPen(Qt::NoPen);
-            p.setBrush(plate);
-            p.drawRoundedRect(r, 4, 4);
             p.setBrush(c.highlight);
-            p.drawRoundedRect(QRect(r.left() + 8, r.top() + 7, 10, 10), 2, 2);
+            p.drawRoundedRect(QRect(r.left() + 9, r.top() + 8, 10, 10), 3, 3);
             p.setPen(c.text);
-            p.drawText(r.adjusted(25, 0, 0, 0), Qt::AlignVCenter | Qt::AlignLeft, t);
+            p.drawText(r.adjusted(26, 0, 0, 0), Qt::AlignVCenter | Qt::AlignLeft, t);
         }
     }
 
@@ -482,15 +475,13 @@ void CfdGlCanvas::paintOverlay(QPainter& p, const QMatrix4x4& view, const QMatri
         const QString t = QString("Probe (%1, %2, %3):  %4 %5").arg(world.x()).arg(world.y()).arg(world.z())
                               .arg(val, 0, 'g', 5).arg(meta.unit == "-" ? QString() : meta.unit);
         p.setFont(Theme::uiFont(8.5, true));
-        const QRectF box(at.x() + 26, at.y() - 58, p.fontMetrics().horizontalAdvance(t) + 18, 24);
+        const QRectF box(at.x() + 26, at.y() - 58, p.fontMetrics().horizontalAdvance(t) + 20, 26);
         p.setPen(QPen(c.text, 1.2));
         p.drawLine(at, QPointF(box.left() + 10, box.bottom()));
         p.setPen(QPen(Qt::white, 1.5));
         p.setBrush(c.error);
         p.drawEllipse(at, 5, 5);
-        p.setPen(c.borderStrong);
-        p.setBrush(plate);
-        p.drawRoundedRect(box, 4, 4);
+        Theme::paintGlassCard(p, box, 7.0, true);
         p.setPen(c.text);
         p.drawText(box, Qt::AlignCenter, t);
     }
@@ -502,10 +493,8 @@ void CfdGlCanvas::paintOverlay(QPainter& p, const QMatrix4x4& view, const QMatri
         const QString t = QString("Iso-surface: %1 = %2 %3").arg(meta.label).arg(lo + (hi - lo) * rc.isoValueNormalized, 0, 'g', 5)
                               .arg(meta.unit == "-" ? QString() : meta.unit) + (m_isoQuads.isEmpty() ? "  (value not present in the field)" : "");
         p.setFont(Theme::uiFont(8.5, true));
-        const QRect r(12, 42, p.fontMetrics().horizontalAdvance(t) + 18, 24);
-        p.setPen(Qt::NoPen);
-        p.setBrush(plate);
-        p.drawRoundedRect(r, 4, 4);
+        const QRect r(12, 44, p.fontMetrics().horizontalAdvance(t) + 20, 26);
+        Theme::paintGlassCard(p, r, 7.0, true);
         p.setPen(c.text);
         p.drawText(r, Qt::AlignCenter, t);
     }
@@ -545,12 +534,8 @@ void CfdGlCanvas::paintLegend(QPainter& p) {
     scalarRange(minV, maxV);
 
     const int barW = std::clamp(std::min(width() / 2, width() - 180), 160, 440);
-    const QRect box(std::max(104, (width() - barW) / 2 - 32), height() - 80, barW + 64, 68);
-    QColor plate = c.panel;
-    plate.setAlpha(225);
-    p.setPen(Qt::NoPen);
-    p.setBrush(plate);
-    p.drawRoundedRect(box, 6, 6);
+    const QRect box(std::max(104, (width() - barW) / 2 - 32), height() - 82, barW + 64, 70);
+    Theme::paintGlassCard(p, box, 10.0, true);
 
     p.setPen(c.text);
     p.setFont(Theme::uiFont(8.5, true));
@@ -564,6 +549,9 @@ void CfdGlCanvas::paintLegend(QPainter& p) {
         p.fillRect(bar.left() + x, bar.top(), 1, bar.height(), QColor::fromRgbF(rgb[0], rgb[1], rgb[2]));
     }
     p.setRenderHint(QPainter::Antialiasing);
+    p.setPen(QPen(c.glassEdgeStrong, 1.0));
+    p.setBrush(Qt::NoBrush);
+    p.drawRect(bar);
 
     p.setPen(c.text);
     p.setFont(Theme::monoFont(8.0));
@@ -686,7 +674,6 @@ CfdViewportContainer::CfdViewportContainer(QWidget* parent) : QWidget(parent) {
 
     auto* bar = new QToolBar(header);
     bar->setObjectName("viewToolbar");
-    bar->setStyleSheet("QToolBar { border: none; padding: 1px; } QToolButton { padding: 3px; }");
     bar->setIconSize(QSize(18, 18));
     hLay->addWidget(bar);
 

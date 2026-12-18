@@ -1,8 +1,10 @@
 #include "NewProjectDialog.h"
 #include "ui_NewProjectDialog.h"
 #include "IconFactory.h"
+#include "Theme.h"
 #include "UiKit.h"
 #include "core/CapabilityRegistry.h"
+#include <QPainter>
 #include <QPushButton>
 
 namespace nstl::cfd {
@@ -55,6 +57,11 @@ NewProjectDialog::NewProjectDialog(QWidget* parent)
 
 NewProjectDialog::~NewProjectDialog() {
     delete ui;
+}
+
+void NewProjectDialog::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    Theme::paintAmbientBackdrop(p, rect());
 }
 
 QString NewProjectDialog::projectName() const { return ui->editName->text(); }

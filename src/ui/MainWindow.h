@@ -27,6 +27,9 @@ public:
     explicit MainWindow(QWidget* parent = nullptr);
     ~MainWindow() override;
 
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
 private:
     void setupMenusAndToolbar();
     void setupWorkflowModules();

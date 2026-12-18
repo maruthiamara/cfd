@@ -219,6 +219,7 @@ void UiKit::setStyleProperty(QWidget* w, const char* name, const QVariant& value
 }
 
 void UiKit::prepareTable(QTableWidget* table) {
+    table->viewport()->setAutoFillBackground(false);
     table->verticalHeader()->setVisible(false);
     table->verticalHeader()->setDefaultSectionSize(27);
     table->horizontalHeader()->setHighlightSections(false);

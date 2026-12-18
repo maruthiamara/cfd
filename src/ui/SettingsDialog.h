@@ -19,6 +19,9 @@ signals:
     void showAxesToggled(bool enabled);
     void restoreDemosRequested();
 
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
 private:
     Ui::SettingsDialog* ui = nullptr;
 };

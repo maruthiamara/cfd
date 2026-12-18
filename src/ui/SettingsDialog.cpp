@@ -1,7 +1,9 @@
 #include "SettingsDialog.h"
 #include "ui_SettingsDialog.h"
 #include "IconFactory.h"
+#include "Theme.h"
 #include <QMessageBox>
+#include <QPainter>
 
 namespace nstl::cfd {
 
@@ -26,6 +28,11 @@ SettingsDialog::SettingsDialog(bool darkMode, bool showAxes, QWidget* parent)
 
 SettingsDialog::~SettingsDialog() {
     delete ui;
+}
+
+void SettingsDialog::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    Theme::paintAmbientBackdrop(p, rect());
 }
 
 } // namespace nstl::cfd

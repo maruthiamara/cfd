@@ -4,6 +4,10 @@
 #include <QFont>
 #include <QString>
 
+class QPainter;
+class QRect;
+class QRectF;
+
 namespace nstl::cfd {
 
 // Central colour tokens. Every widget, icon and chart reads from here so the
@@ -28,10 +32,29 @@ struct ThemeColors {
     QColor infoBg, infoBorder, infoText;
     QColor warnBg, warnBorder, warnText;
     QColor errorBg, errorBorder, errorText;
-    QColor menuBg, menuText, menuHover; // navy title strip
+    QColor menuBg, menuText, menuHover; // glass title strip
     QColor sceneTop;    // 3D viewport gradient
     QColor sceneBottom;
     QColor highlight;   // selected patch in 3D
+
+    // Glassmorphism surface & atmospheric backdrop tokens
+    QColor bgStart;
+    QColor bgMid;
+    QColor bgEnd;
+    QColor orbPrimary;
+    QColor orbSecondary;
+    QColor glassPanel;
+    QColor glassPanelBottom;
+    QColor glassField;
+    QColor glassRaised;
+    QColor glassHover;
+    QColor glassEdge;
+    QColor glassEdgeStrong;
+    QColor glassInnerHighlight;
+    QColor glassShadow;
+    QColor glassMenuBg;
+    QColor glassAccentStart;
+    QColor glassAccentEnd;
 };
 
 class Theme {
@@ -41,6 +64,10 @@ public:
     static void apply(bool dark);               // palette + style sheet on qApp
     static QFont monoFont(double pointSize = 8.5);
     static QFont uiFont(double pointSize = 9.0, bool bold = false);
+    static void paintAmbientBackdrop(QPainter& p, const QRect& rect);
+    static void paintGlassCard(QPainter& p, const QRectF& rect, qreal radius = 10.0,
+                               bool elevated = false, const QColor& tint = QColor(),
+                               const QColor& borderOverride = QColor());
 };
 
 } // namespace nstl::cfd

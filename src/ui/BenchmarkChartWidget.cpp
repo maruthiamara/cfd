@@ -18,7 +18,7 @@ void BenchmarkChartWidget::paintEvent(QPaintEvent*) {
     const auto& c = Theme::colors();
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
-    p.fillRect(rect(), c.field);
+    Theme::paintGlassCard(p, QRectF(rect()).adjusted(1.0, 1.0, -1.0, -3.0), 10.0, false, c.glassField);
 
     const QRect r(50, 34, width() - 62, height() - 58);
     if (r.width() < 20 || r.height() < 20 || m_bm.profilePoints.isEmpty()) return;

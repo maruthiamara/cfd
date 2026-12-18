@@ -21,6 +21,9 @@ public:
     QString simulationCategory() const;
     QString unitSystem() const;
 
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
 private:
     Ui::NewProjectDialog* ui = nullptr;
 };
