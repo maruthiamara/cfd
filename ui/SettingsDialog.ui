@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SettingsDialog</class>
+ <widget class="QDialog" name="SettingsDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>430</width><height>300</height></rect></property>
+  <property name="windowTitle"><string>Application Settings — NSTL CFD</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="leftMargin"><number>20</number></property>
+   <property name="topMargin"><number>18</number></property>
+   <property name="rightMargin"><number>20</number></property>
+   <property name="bottomMargin"><number>16</number></property>
+   <item><widget class="QLabel" name="lblAppearance"><property name="text"><string>Appearance</string></property><property name="role" stdset="0"><string>heading</string></property></widget></item>
+   <item><widget class="QCheckBox" name="chkDarkMode"><property name="text"><string>Enable Dark Mode</string></property></widget></item>
+   <item><widget class="QCheckBox" name="chkShowAxes"><property name="text"><string>Show 3D Coordinate Axes in Viewport</string></property><property name="checked"><bool>true</bool></property></widget></item>
+   <item><spacer name="sectionSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property></spacer></item>
+   <item><widget class="QLabel" name="lblWorkspace"><property name="text"><string>Workspace</string></property><property name="role" stdset="0"><string>heading</string></property></widget></item>
+   <item><widget class="QLabel" name="lblRestoreInfo"><property name="text"><string>Replaces all saved projects with the FVM, FEM and FDM demonstration cases.</string></property><property name="wordWrap"><bool>true</bool></property><property name="role" stdset="0"><string>muted</string></property></widget></item>
+   <item><widget class="QPushButton" name="btnRestoreDemos"><property name="text"><string>Restore Factory Demonstration Projects</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+   <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+   <item><widget class="QDialogButtonBox" name="buttonBox"><property name="standardButtons"><set>QDialogButtonBox::Close</set></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender><signal>rejected()</signal><receiver>SettingsDialog</receiver><slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1440</width><height>900</height></rect></property>
+  <property name="windowTitle"><string>NSTL CFD — Unified Engineering Simulation Workbench (Frontend Prototype)</string></property>
+  <property name="dockNestingEnabled"><bool>true</bool></property>
+  <widget class="QWidget" name="centerViewportHost">
+   <layout class="QVBoxLayout" name="centerLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry"><rect><x>0</x><y>0</y><width>1440</width><height>26</height></rect></property>
+   <widget class="QMenu" name="menuFile"><property name="title"><string>&amp;File</string></property></widget>
+   <widget class="QMenu" name="menuEdit"><property name="title"><string>&amp;Edit</string></property></widget>
+   <widget class="QMenu" name="menuView"><property name="title"><string>&amp;View</string></property></widget>
+   <widget class="QMenu" name="menuSimulation"><property name="title"><string>&amp;Simulation</string></property></widget>
+   <widget class="QMenu" name="menuTools"><property name="title"><string>&amp;Tools</string></property></widget>
+   <widget class="QMenu" name="menuHelp"><property name="title"><string>&amp;Help</string></property></widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuEdit"/>
+   <addaction name="menuView"/>
+   <addaction name="menuSimulation"/>
+   <addaction name="menuTools"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QDockWidget" name="dockSimulation">
+   <property name="features"><set>QDockWidget::DockWidgetClosable|QDockWidget::DockWidgetMovable</set></property>
+   <property name="windowTitle"><string>Simulation</string></property>
+   <attribute name="dockWidgetArea"><number>1</number></attribute>
+   <widget class="QWidget" name="simulationPanel">
+    <property name="minimumSize"><size><width>250</width><height>150</height></size></property>
+    <layout class="QVBoxLayout" name="leftLayout">
+     <property name="spacing"><number>6</number></property>
+     <property name="leftMargin"><number>0</number></property>
+     <property name="topMargin"><number>8</number></property>
+     <property name="rightMargin"><number>0</number></property>
+     <property name="bottomMargin"><number>0</number></property>
+     <item>
+      <layout class="QVBoxLayout" name="projectLayout">
+       <property name="spacing"><number>6</number></property>
+       <property name="leftMargin"><number>8</number></property>
+       <property name="rightMargin"><number>8</number></property>
+       <item><widget class="QComboBox" name="comboActiveProject"><property name="toolTip"><string>Active project</string></property></widget></item>
+       <item>
+        <layout class="QHBoxLayout" name="readinessLayout">
+         <property name="spacing"><number>8</number></property>
+         <item><widget class="QProgressBar" name="readinessBar"><property name="maximum"><number>8</number></property><property name="value"><number>8</number></property><property name="textVisible"><bool>false</bool></property></widget></item>
+         <item><widget class="QLabel" name="lblReadiness"><property name="text"><string>8/8 ready</string></property><property name="role" stdset="0"><string>muted</string></property></widget></item>
+        </layout>
+       </item>
+       <item><widget class="QLineEdit" name="editTreeFilter"><property name="placeholderText"><string>Filter tree</string></property><property name="clearButtonEnabled"><bool>true</bool></property></widget></item>
+      </layout>
+     </item>
+     <item>
+      <widget class="nstl::cfd::SimulationTree" name="workflowTree">
+       <property name="headerHidden"><bool>true</bool></property>
+       <property name="indentation"><number>18</number></property>
+       <property name="uniformRowHeights"><bool>true</bool></property>
+       <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+       <property name="iconSize"><size><width>16</width><height>16</height></size></property>
+       <property name="columnCount"><number>1</number></property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockProperties">
+   <property name="features"><set>QDockWidget::DockWidgetClosable|QDockWidget::DockWidgetMovable</set></property>
+   <property name="windowTitle"><string>Properties</string></property>
+   <attribute name="dockWidgetArea"><number>2</number></attribute>
+   <widget class="QWidget" name="propertiesPanel">
+    <property name="minimumSize"><size><width>320</width><height>180</height></size></property>
+    <layout class="QVBoxLayout" name="rightLayout">
+     <property name="spacing"><number>0</number></property>
+     <property name="leftMargin"><number>0</number></property>
+     <property name="topMargin"><number>0</number></property>
+     <property name="rightMargin"><number>0</number></property>
+     <property name="bottomMargin"><number>0</number></property>
+     <item>
+      <layout class="QHBoxLayout" name="propertiesHeaderLayout">
+       <property name="spacing"><number>8</number></property>
+       <property name="leftMargin"><number>14</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>12</number></property>
+       <property name="bottomMargin"><number>4</number></property>
+       <item><widget class="QLabel" name="lblModuleIcon"/></item>
+       <item><widget class="QLabel" name="lblModuleTitle"><property name="text"><string>Project</string></property><property name="role" stdset="0"><string>title</string></property><property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Preferred"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property></widget></item>
+       <item><widget class="QLabel" name="lblModuleStatus"/></item>
+       <item><widget class="QToolButton" name="btnModuleHelp"><property name="toolTip"><string>Help for this module</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="moduleHelpLayout">
+       <property name="leftMargin"><number>12</number></property>
+       <property name="rightMargin"><number>12</number></property>
+       <item><widget class="QLabel" name="lblModuleHelp"><property name="visible"><bool>false</bool></property><property name="wordWrap"><bool>true</bool></property><property name="role" stdset="0"><string>info</string></property></widget></item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QScrollArea" name="propertiesScrollArea">
+       <property name="widgetResizable"><bool>true</bool></property>
+       <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+       <widget class="QWidget" name="scrollAreaContents">
+        <layout class="QVBoxLayout" name="propertiesHostLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+         <item><widget class="QStackedWidget" name="moduleStack"/></item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="applyResetLayout">
+       <property name="leftMargin"><number>8</number></property>
+       <property name="topMargin"><number>6</number></property>
+       <property name="rightMargin"><number>12</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+       <item><widget class="QPushButton" name="btnRecommended"><property name="text"><string>Use Recommended</string></property><property name="toolTip"><string>Fill this module with recommended starting values for the current case</string></property></widget></item>
+       <item><spacer name="hSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+       <item><widget class="QPushButton" name="btnPropReset"><property name="text"><string>Reset</string></property><property name="toolTip"><string>Revert the last change</string></property></widget></item>
+       <item><widget class="QPushButton" name="btnPropApply"><property name="text"><string>Apply</string></property><property name="toolTip"><string>Save the project configuration</string></property><property name="role" stdset="0"><string>primary</string></property></widget></item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockOutput">
+   <property name="features"><set>QDockWidget::DockWidgetClosable|QDockWidget::DockWidgetMovable</set></property>
+   <property name="windowTitle"><string>Output</string></property>
+   <attribute name="dockWidgetArea"><number>8</number></attribute>
+   <widget class="QWidget" name="outputPanel">
+    <property name="minimumSize"><size><width>0</width><height>150</height></size></property>
+    <layout class="QVBoxLayout" name="bottomLayout">
+     <property name="leftMargin"><number>0</number></property>
+     <property name="topMargin"><number>0</number></property>
+     <property name="rightMargin"><number>0</number></property>
+     <property name="bottomMargin"><number>0</number></property>
+     <item>
+      <widget class="QTabWidget" name="bottomTabs">
+       <property name="iconSize"><size><width>16</width><height>16</height></size></property>
+       <widget class="QWidget" name="tabConsole">
+        <attribute name="title"><string>Solver Console</string></attribute>
+        <layout class="QVBoxLayout" name="consoleLayout">
+         <property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property>
+         <item><widget class="QPlainTextEdit" name="consoleOutput"><property name="readOnly"><bool>true</bool></property><property name="maximumBlockCount"><number>5000</number></property></widget></item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="tabResiduals">
+        <attribute name="title"><string>Residual Plots (Simulated)</string></attribute>
+        <layout class="QVBoxLayout" name="residualsLayout"><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property></layout>
+       </widget>
+       <widget class="QWidget" name="tabProgress">
+        <attribute name="title"><string>Progress</string></attribute>
+        <layout class="QVBoxLayout" name="progressLayout">
+         <property name="spacing"><number>10</number></property>
+         <property name="leftMargin"><number>16</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>16</number></property><property name="bottomMargin"><number>16</number></property>
+         <item><widget class="QLabel" name="lblSolverStatus"><property name="text"><string>Status: IDLE (Simulated — No backend solver executed)</string></property><property name="role" stdset="0"><string>heading</string></property></widget></item>
+         <item><widget class="QProgressBar" name="solverProgressBar"><property name="value"><number>0</number></property></widget></item>
+         <item><widget class="QLabel" name="lblSolverMetrics"><property name="text"><string>Iteration: 0 / 0   |   Elapsed (Sim): 0.00 s</string></property><property name="role" stdset="0"><string>muted</string></property></widget></item>
+         <item><spacer name="progSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="tabMessages">
+        <attribute name="title"><string>Messages</string></attribute>
+        <layout class="QVBoxLayout" name="messagesLayout">
+         <property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property>
+         <item><widget class="QListWidget" name="messagesList"/></item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="tabErrors">
+        <attribute name="title"><string>Errors &amp;&amp; Warnings</string></attribute>
+        <layout class="QVBoxLayout" name="errorsLayout">
+         <property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property>
+         <item><widget class="QListWidget" name="errorsList"><property name="toolTip"><string>Double-click an issue to open its module</string></property></widget></item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>nstl::cfd::SimulationTree</class>
+   <extends>QTreeWidget</extends>
+   <header>ui/SimulationTree.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

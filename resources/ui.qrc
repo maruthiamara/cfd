@@ -1,0 +1,28 @@
+<RCC>
+    <qresource prefix="/ui">
+        <file>check_dark.png</file>
+        <file>check_dark@2x.png</file>
+        <file>check_dark@3x.png</file>
+        <file>check_light.png</file>
+        <file>check_light@2x.png</file>
+        <file>check_light@3x.png</file>
+        <file>down_dark.png</file>
+        <file>down_dark@2x.png</file>
+        <file>down_dark@3x.png</file>
+        <file>down_light.png</file>
+        <file>down_light@2x.png</file>
+        <file>down_light@3x.png</file>
+        <file>right_dark.png</file>
+        <file>right_dark@2x.png</file>
+        <file>right_dark@3x.png</file>
+        <file>right_light.png</file>
+        <file>right_light@2x.png</file>
+        <file>right_light@3x.png</file>
+        <file>up_dark.png</file>
+        <file>up_dark@2x.png</file>
+        <file>up_dark@3x.png</file>
+        <file>up_light.png</file>
+        <file>up_light@2x.png</file>
+        <file>up_light@3x.png</file>
+    </qresource>
+</RCC>
